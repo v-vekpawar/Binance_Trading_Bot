@@ -1,0 +1,8 @@
+"""
+Binance Futures Testnet Trading Bot
+
+A production-ready trading bot for interacting with Binance Futures Testnet.
+"""
+
+__version__ = "1.0.0"
+__author__ = "Trading Bot Team"
