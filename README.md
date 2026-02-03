@@ -108,8 +108,25 @@ trading_bot/
 
 ### Basic Command Structure
 
+#### Placing Order Command
 ```bash
-python cli.py --symbol <SYMBOL> --side <BUY|SELL> --type <MARKET|LIMIT> --quantity <AMOUNT> [--price <PRICE>]
+python cli.py place --symbol <SYMBOL> --side <BUY|SELL> --type <MARKET|LIMIT> --quantity <AMOUNT> [--price <PRICE>]
+```
+
+#### View Open-Orders Command
+```bash
+python cli.py open-orders
+python cli.py open-orders --symbol BTCUSDT
+```
+
+#### Get Order Status Command
+```bash
+python cli.py order-status --symbol BTCUSDT --order-id 123456789
+```
+
+#### Get Cancel Order Command
+```bash
+python cli.py cancel --symbol BTCUSDT --order-id 123456789 
 ```
 
 ### Command-Line Arguments
@@ -134,7 +151,7 @@ python cli.py --symbol <SYMBOL> --side <BUY|SELL> --type <MARKET|LIMIT> --quanti
 Place a market buy order for 0.001 BTC:
 
 ```bash
-python cli.py --symbol BTCUSDT --side BUY --type MARKET --quantity 0.001
+python cli.py place --symbol BTCUSDT --side BUY --type MARKET --quantity 0.001
 ```
 
 **Expected Output**:
@@ -181,7 +198,7 @@ Cumulative Quote: 50.00
 Place a limit sell order for 0.1 ETH at $2000:
 
 ```bash
-python cli.py --symbol ETHUSDT --side SELL --type LIMIT --quantity 0.1 --price 2000
+python cli.py place --symbol ETHUSDT --side SELL --type LIMIT --quantity 0.1 --price 2000
 ```
 
 **Expected Output**:
@@ -229,7 +246,7 @@ Price: 2000.0
 Enable detailed logging for troubleshooting:
 
 ```bash
-python cli.py --symbol BTCUSDT --side BUY --type MARKET --quantity 0.001 --log-level DEBUG
+python cli.py place --symbol BTCUSDT --side BUY --type MARKET --quantity 0.001 --log-level DEBUG
 ```
 
 ### Help
